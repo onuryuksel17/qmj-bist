@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived factor returns, please cite it as below, together with Asness, Frazzini and Pedersen (2019)."
+title: "Quality Minus Junk in Borsa Istanbul: a survivorship-bias-reduced replication (2011-2026)"
+authors:
+  - family-names: "Yüksel"
+    given-names: "Onur"
+date-released: 2026-12-10
+version: 0.1.0
+license: MIT
+keywords:
+  - quality minus junk
+  - asset pricing
+  - factor investing
+  - emerging markets
+  - Borsa Istanbul
+  - survivorship bias
+references:
+  - type: article
+    authors:
+      - family-names: Asness
+        given-names: Clifford S.
+      - family-names: Frazzini
+        given-names: Andrea
+      - family-names: Pedersen
+        given-names: Lasse Heje
+    title: "Quality minus junk"
+    journal: "Review of Accounting Studies"
+    volume: 24
+    issue: 1
+    start: 34
+    end: 112
+    year: 2019
