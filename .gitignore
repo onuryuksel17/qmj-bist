@@ -1,0 +1,29 @@
+# Raw and intermediate data are NOT redistributed (vendor licences / size).
+# Only aggregate results under results/ are tracked.
+*.csv
+*.parquet
+*.json
+*.pkl
+*.zip
+*.xls
+*.xlsx
+*.pdf
+*.txt
+!requirements.txt
+!results/**/*.csv
+!results/**/*.json
+
+raw/
+isy/
+bulten/zip/
+kap/pdf/
+kap/rar21/
+bt_long/out/
+tool-results/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.DS_Store
+Thumbs.db
