@@ -1,0 +1,28 @@
+exec(open('charts.py').read().split('# 1 cumulative')[0])
+L=pd.read_csv(B+'legs_main_TL.csv',index_col=0)
+d=pd.to_datetime([f"{i//100}-{i%100:02d}-15" for i in L.index]); idx=list(L.index)
+rel=(1+L.Lo).cumprod()/(1+L.MKT).cumprod()*100
+fig=plt.figure(figsize=(W,H),dpi=DPI)
+header(fig,"Çöp hisseler rallide parlıyor, sonra geri veriyor",
+       "Çöp hisselerin (kalite notunda en alt %30) piyasaya göre performansı. 2011 = 100. Çizgi yükseliyorsa çöp piyasayı geçiyor")
+ax=fig.add_axes([0.06,0.15,0.88,0.63]); clean(ax)
+ax.axhline(100,color=MUTED,lw=1)
+ax.plot(d,rel,color=ORANGE,lw=3)
+def span(a,b,lab,ytxt,col=ORANGE):
+    i,j=idx.index(a),idx.index(b)
+    ax.axvspan(d[i]-pd.Timedelta(days=15),d[j]+pd.Timedelta(days=15),color=col,alpha=0.12,lw=0)
+    ax.text(d[(i+j)//2],ytxt,lab,ha='center',va='bottom',fontsize=12.5,color=INK,fontweight='bold',linespacing=1.3)
+ymax=rel.max()
+span(201907,202001,"2019–20\nfaiz indirimleri",ymax*1.02)
+span(202004,202006,"Covid\nsonrası",ymax*1.24)
+span(202203,202212,"2022\nnegatif reel faiz",ymax*1.02)
+span(201210,201301,"2012 sonu\nnot artışı",ymax*1.02)
+span(202012,202102,"2020 sonu\nrisk iştahı",ymax*1.13)
+for ym,lab,dy in [(201810,"2018 kur şoku",-38),(202609,"Eylül 2026",-38)]:
+    i=idx.index(ym); ax.annotate(lab,(d[i],rel.iloc[i]),xytext=(0,dy),textcoords='offset points',ha='center',fontsize=12.5,color=INK2,arrowprops=dict(arrowstyle='-',color=MUTED,lw=1))
+ax.text(d[-1],rel.iloc[-1],f"  {tr(rel.iloc[-1],0)}",color=ORANGE,fontsize=15,fontweight='bold',va='center')
+ax.set_ylim(rel.min()*0.72,ymax*1.38)
+ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v,p: tr(v,0)))
+fig.text(0.06,0.075,f"15 yılın sonunda çöp hisseler piyasanın %{tr((1-rel.iloc[-1]/100)*100,0)} gerisinde. Her ralli sonrası kazancın büyük kısmı geri verildi.",fontsize=13,color=INK2)
+fig.savefig(OUT+'11_cop_rallileri.png'); plt.close(fig)
+print(rel.iloc[-1], rel.max(), L.index[rel.values.argmax()])
