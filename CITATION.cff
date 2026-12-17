@@ -6,7 +6,9 @@ authors:
     given-names: "Onur"
 date-released: 2026-12-10
 version: 0.1.0
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/onuryuksel17/qmj-bist"
 keywords:
   - quality minus junk
