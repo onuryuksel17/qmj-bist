@@ -100,6 +100,7 @@ See [`docs/PIPELINE.md`](docs/PIPELINE.md) for details and the list of known lim
 
 - Transaction costs and short-sale constraints are not modelled in the main results. See `short_bist50.py` for a BIST 50–restricted short leg.
 - Some 2016–2022 KAP files are missing for a few delisted firms. Delisting returns are assumed; results are unchanged under −30% / −50% assumptions.
+- `PMJ` is empty for 2018-06 and 2018-07 in all factor files (one month, 2018-07, in the 2018 subsample). These months are left as missing, not set to zero; drop them rather than filling them.
 - Firms delisted after 2022 are not yet covered, because the bulletin download currently stops at 2022.
 - The sample is 15 years in a high-inflation, high-rate economy. September 2026 alone has a large effect on cumulative returns, but the 3-factor alpha excluding it is 0.73 (t 2.6).
 
