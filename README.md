@@ -43,27 +43,31 @@ bt_long/    core pipeline
   charts.py, chart*.py       figures
   tools/, sql/, cq/, evq/    SQL generators / queries used to pull the 2016+ panel from a data vendor
 results/
-  factors/    monthly factor and decile returns (fac_<sample>_<TL|USD>.csv)
-  tables/     summary statistics, robustness tables, JSON outputs
+  tables/     summary statistics, robustness tables, JSON outputs (aggregate only)
   figures/    main charts
 docs/PIPELINE.md   methodology details, data decisions, known limitations
 ```
 
 ## Data policy
 
-This repository contains **code and aggregate, derived results only**. It does not redistribute:
+This repository contains **code and aggregate results only**. It does not redistribute:
 
 - raw vendor data (Fintables, Forinvest, İş Yatırım),
 - Borsa Istanbul bulletin files,
 - KAP filings,
-- firm-level panels or firm-level scores.
+- firm-level panels or firm-level scores,
+- monthly factor or portfolio return series.
+
+**Removed on 19 December 2026.** The monthly factor and decile return files (`results/factors/`) and three monthly series tables (`legs_main_TL.csv`, `umd_by_quality.csv`, `price_of_quality.csv`) were removed from the repository. From 2016 they depend on a commercial provider's data, and its user agreement limits that data to personal use and non-systematic limited quotation. Summary statistics, robustness tables and figures remain.
 
 The public sources can be re-downloaded with the scripts provided:
 
 - **Borsa Istanbul bulletins:** `bulten/fetch_bulten.py`. It makes serial requests with randomized waits and caches results on disk; keep it that way.
 - **KAP filings:** downloadable per period from kap.org.tr. Put the zip/PDF files in `raw/kap/`, or set the `KAP_RAW` environment variable.
 
-The 2016+ quarterly panel and prices were pulled from a commercial data provider (Fintables). The SQL in `bt_long/sql`, `bt_long/cq`, `bt_long/evq` and `ext/*.sql` documents exactly what was requested, but reproducing that part needs your own subscription. The İş Yatırım download step (`isy/raw`, `isy/px`) is not included as a script.
+The 2016+ quarterly panel and prices were pulled from a commercial data provider (Fintables). The SQL in `bt_long/sql`, `bt_long/cq`, `bt_long/evq` and `ext/*.sql` documents exactly what was requested. The İş Yatırım download step (`isy/raw`, `isy/px`) is not included as a script.
+
+**Rebuilding from public sources with bistpanel.** The 2008–2016 part of this study was already built from public bulletins and KAP. [bistpanel](https://github.com/onuryuksel17/bistpanel) packages that pipeline and extends it: `bulletin.download`/`parse_dir` for daily bulletins after 2022, `kap.archive` and `kap.items.from_html` for the 2016+ KAP HTML statements, and `panel.quarterly_panel` for TTM flows with publication dates. Replacing the vendor panel also needs a few statement items that bistpanel does not extract yet (cost of sales, operating profit, working capital detail, operating cash flow: bistpanel issues [#1](https://github.com/onuryuksel17/bistpanel/issues/1)–[#4](https://github.com/onuryuksel17/bistpanel/issues/4)). The rebuild is tracked in [#1](https://github.com/onuryuksel17/qmj-bist/issues/1). Once it is done, factor series built only from public sources can be published again.
 
 ## Running
 
@@ -100,7 +104,7 @@ See [`docs/PIPELINE.md`](docs/PIPELINE.md) for details and the list of known lim
 
 - Transaction costs and short-sale constraints are not modelled in the main results. See `short_bist50.py` for a BIST 50–restricted short leg.
 - Some 2016–2022 KAP files are missing for a few delisted firms. Delisting returns are assumed; results are unchanged under −30% / −50% assumptions.
-- `PMJ` is empty for 2018-06 and 2018-07 in all factor files (one month, 2018-07, in the 2018 subsample). These months are left as missing, not set to zero; drop them rather than filling them.
+- `PMJ` (profitability minus junk) is missing for 2018-06 and 2018-07 (one month, 2018-07, in the 2018 subsample). These months are left as missing, not set to zero; drop them rather than filling them. This applies to any rebuilt factor file.
 - Firms delisted after 2022 are not yet covered, because the bulletin download currently stops at 2022.
 - The sample is 15 years in a high-inflation, high-rate economy. September 2026 alone has a large effect on cumulative returns, but the 3-factor alpha excluding it is 0.73 (t 2.6).
 
@@ -117,7 +121,7 @@ See [`CITATION.cff`](CITATION.cff). Please also cite the original paper:
 ## License
 
 - **Code:** MIT (see [`LICENSE`](LICENSE)).
-- **Derived results** in `results/`: CC BY 4.0.
+- **Aggregate results** in `results/` (summary tables and figures): CC BY 4.0. These licenses cover the author's own work; they grant no rights in third-party data used to produce it.
 
 This is research, not investment advice.
 
@@ -129,4 +133,4 @@ Bu repo, AQR'ın "Quality Minus Junk" makalesinin Borsa İstanbul'da baştan kur
 
 Ana bulgu (2011–2026): kaliteliyi al, çöpü sat portföyü piyasa, büyüklük ve değer etkileri arındırıldıktan sonra ayda yaklaşık %0,8 alfa üretiyor (t ≈ 2,8). Kazancın büyük kısmı piyasa çöküşlerinde ve kur şoklarında geliyor.
 
-Repoda yalnızca kod ve toplulaştırılmış sonuçlar var. Ham ve lisanslı veri paylaşılmıyor.
+Repoda yalnızca kod ve özet sonuçlar var. Ham ve lisanslı veri ile aylık faktör serileri paylaşılmıyor. 2016 sonrası kısmı ticari veriye dayandığı için faktör serileri 19 Aralık 2026'da depodan ve geçmişinden kaldırıldı; kamu kaynaklarından (bülten ve KAP) [bistpanel](https://github.com/onuryuksel17/bistpanel) ile yeniden üretimi [#1](https://github.com/onuryuksel17/qmj-bist/issues/1)'de takip ediliyor.
